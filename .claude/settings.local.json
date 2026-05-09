@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npx create-next-app@latest . --typescript --tailwind --app --src-dir --import-alias '@/*' --no-eslint --no-turbopack --yes)",
+      "Read(//Users/flo/Documents/03_projets/claude/**)",
+      "Bash(mv movie_library/.superpowers /tmp/superpowers_backup)",
+      "Bash(mv movie_library/docs /tmp/docs_backup)",
+      "Bash(npx create-next-app@latest movie_library/. --typescript --tailwind --app --src-dir --import-alias '@/*' --no-eslint --no-turbopack --yes)"
+    ]
+  }
+}
