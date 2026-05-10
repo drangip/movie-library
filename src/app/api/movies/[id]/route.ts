@@ -8,12 +8,16 @@ export async function PATCH(
 ) {
   const { id } = await params
   const supabase = await createClient()
+  const { data: { user } } = await supabase.auth.getUser()
+  if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+
   const body = await request.json() as { rating?: number | null; status?: MovieStatus }
 
   const { data, error } = await supabase
     .from('user_movies')
     .update(body)
     .eq('id', id)
+    .eq('user_id', user.id)
     .select()
     .single()
 
@@ -27,7 +31,14 @@ export async function DELETE(
 ) {
   const { id } = await params
   const supabase = await createClient()
-  const { error } = await supabase.from('user_movies').delete().eq('id', id)
+  const { data: { user } } = await supabase.auth.getUser()
+  if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+
+  const { error } = await supabase
+    .from('user_movies')
+    .delete()
+    .eq('id', id)
+    .eq('user_id', user.id)
   if (error) return NextResponse.json({ error: error.message }, { status: 400 })
   return new NextResponse(null, { status: 204 })
 }

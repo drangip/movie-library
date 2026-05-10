@@ -5,7 +5,22 @@
       "Read(//Users/flo/Documents/03_projets/claude/**)",
       "Bash(mv movie_library/.superpowers /tmp/superpowers_backup)",
       "Bash(mv movie_library/docs /tmp/docs_backup)",
-      "Bash(npx create-next-app@latest movie_library/. --typescript --tailwind --app --src-dir --import-alias '@/*' --no-eslint --no-turbopack --yes)"
+      "Bash(npx create-next-app@latest movie_library/. --typescript --tailwind --app --src-dir --import-alias '@/*' --no-eslint --no-turbopack --yes)",
+      "Bash(mv /tmp/superpowers_backup /Users/flo/Documents/03_projets/claude/movie_library/.superpowers)",
+      "Bash(mv /tmp/docs_backup /Users/flo/Documents/03_projets/claude/movie_library/docs)",
+      "Bash(npm run *)",
+      "Bash(npm test *)",
+      "Bash(git -C /Users/flo/Documents/03_projets/claude/movie_library diff 98e5f4f..b33b29d)",
+      "Bash(git -C /Users/flo/Documents/03_projets/claude/movie_library log --oneline 98e5f4f..b33b29d)",
+      "Bash(git -C /Users/flo/Documents/03_projets/claude/movie_library show b33b29d)",
+      "Bash(git -C /Users/flo/Documents/03_projets/claude/movie_library show d279057:jest.config.ts)",
+      "Bash(npm ls *)",
+      "Bash(npx tsc *)",
+      "Bash(git add *)",
+      "Bash(git commit *)",
+      "Bash(git -C /Users/flo/Documents/03_projets/claude/movie_library log --oneline)",
+      "Bash(mkdir -p \"/Users/flo/Documents/03_projets/claude/movie_library/src/app/api/tmdb/movie/[id]\")",
+      "Bash(mkdir -p \"/Users/flo/Documents/03_projets/claude/movie_library/src/app/api/movies/[id]\")"
     ]
   }
 }
