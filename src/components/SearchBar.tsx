@@ -17,6 +17,7 @@ export default function SearchBar({ existingTmdbIds }: SearchBarProps) {
   const [loading, setLoading] = useState(false)
   const [open, setOpen] = useState(false)
   const [adding, setAdding] = useState<number | null>(null)
+  const [addError, setAddError] = useState<string | null>(null)
   const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null)
 
   const search = useCallback((q: string) => {
@@ -34,11 +35,18 @@ export default function SearchBar({ existingTmdbIds }: SearchBarProps) {
 
   async function addMovie(tmdbId: number, status: MovieStatus) {
     setAdding(tmdbId)
-    await fetch('/api/movies', {
+    setAddError(null)
+    const res = await fetch('/api/movies', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ tmdb_id: tmdbId, status }),
     })
+    if (!res.ok) {
+      const data = await res.json().catch(() => ({}))
+      setAddError(data.error ?? `Erreur ${res.status}`)
+      setAdding(null)
+      return
+    }
     setAdding(null)
     setQuery('')
     setOpen(false)
@@ -63,6 +71,10 @@ export default function SearchBar({ existingTmdbIds }: SearchBarProps) {
           )}
         </div>
       </div>
+
+      {addError && (
+        <p className="text-red-400 text-xs mt-1 px-1">{addError}</p>
+      )}
 
       {open && results.length > 0 && (
         <div className="absolute top-full left-0 right-0 mt-1 bg-gray-900 border border-gray-700 rounded-xl shadow-xl z-50 max-h-96 overflow-y-auto">
