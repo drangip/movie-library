@@ -10,11 +10,17 @@ export default async function WishlistPage() {
   const { data: { user } } = await supabase.auth.getUser()
   if (!user) redirect('/login')
 
-  const { data: userMovies } = await supabase
-    .from('user_movies')
-    .select('*')
-    .eq('status', 'wishlist')
-    .order('added_at', { ascending: false })
+  const [{ data: userMovies }, { count: libraryCount }] = await Promise.all([
+    supabase
+      .from('user_movies')
+      .select('*')
+      .eq('status', 'wishlist')
+      .order('added_at', { ascending: false }),
+    supabase
+      .from('user_movies')
+      .select('*', { count: 'exact', head: true })
+      .eq('status', 'library'),
+  ])
 
   const movies: MovieWithDetails[] = await Promise.all(
     (userMovies ?? []).map(async um => {
@@ -26,7 +32,7 @@ export default async function WishlistPage() {
   return (
     <>
       <NavBar />
-      <WishlistClient movies={movies} />
+      <WishlistClient movies={movies} libraryCount={libraryCount ?? 0} />
     </>
   )
 }

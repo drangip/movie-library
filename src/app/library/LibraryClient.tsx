@@ -10,9 +10,10 @@ import type { MovieWithDetails, SortOption } from '@/types'
 
 interface LibraryClientProps {
   movies: MovieWithDetails[]
+  wishlistCount: number
 }
 
-export default function LibraryClient({ movies }: LibraryClientProps) {
+export default function LibraryClient({ movies, wishlistCount }: LibraryClientProps) {
   const [genre, setGenre] = useState('')
   const [director, setDirector] = useState('')
   const [sort, setSort] = useState<SortOption>('title-asc')
@@ -40,6 +41,7 @@ export default function LibraryClient({ movies }: LibraryClientProps) {
       <SearchBar existingTmdbIds={existingIds} />
       <FilterBar
         activeStatus="library"
+        counts={{ library: filtered.length, wishlist: wishlistCount }}
         genres={genres}
         directors={directors}
         genre={genre}

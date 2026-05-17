@@ -5,6 +5,7 @@ import type { SortOption, MovieStatus } from '@/types'
 
 interface FilterBarProps {
   activeStatus: MovieStatus
+  counts: { library: number; wishlist: number }
   genres: string[]
   directors: string[]
   genre: string
@@ -19,6 +20,7 @@ interface FilterBarProps {
 
 export default function FilterBar({
   activeStatus,
+  counts,
   genres,
   directors,
   genre,
@@ -41,6 +43,11 @@ export default function FilterBar({
         }`}
       >
         Bibliothèque
+        <span className={`ml-1.5 text-xs px-1.5 py-0.5 rounded-full ${
+          activeStatus === 'library' ? 'bg-red-500' : 'bg-gray-700 text-gray-400'
+        }`}>
+          {counts.library}
+        </span>
       </Link>
       <Link
         href="/wishlist"
@@ -51,6 +58,11 @@ export default function FilterBar({
         }`}
       >
         Souhaits
+        <span className={`ml-1.5 text-xs px-1.5 py-0.5 rounded-full ${
+          activeStatus === 'wishlist' ? 'bg-red-500' : 'bg-gray-700 text-gray-400'
+        }`}>
+          {counts.wishlist}
+        </span>
       </Link>
 
       <div className="w-px h-5 bg-gray-700 mx-1" />
